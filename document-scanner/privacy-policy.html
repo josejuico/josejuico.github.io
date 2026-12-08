@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Document Scanner — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1c1c1e;
+      --muted: #6e6e73;
+      --accent: #007aff;
+      --border: #e5e5ea;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --text: #f2f2f7;
+        --muted: #98989f;
+        --accent: #0a84ff;
+        --border: #2c2c2e;
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      line-height: 1.6;
+      max-width: 680px;
+      margin: 40px auto;
+      padding: 0 20px 48px;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2 {
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-top: 1.85rem;
+      padding-top: 0.25rem;
+    }
+
+    .meta {
+      white-space: pre-line;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    ul {
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.6rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective Date: December 8, 2026
+      Developer: Jose Juico
+    </p>
+    <p>
+      <strong>Document Scanner</strong> is built with a strict privacy-first architecture.
+      We do not collect, store, transmit, or sell any of your personal data or scanned documents.
+    </p>
+
+    <h2>1. 100% On-Device Processing</h2>
+    <p>
+      All document scanning, image enhancement, cropping and straightening, optical character recognition (OCR),
+      Live Text interaction, smart auto-naming, and sensitive information (PII) detection and redaction run locally
+      on your iOS device. Your files are never uploaded to any external server.
+    </p>
+
+    <h2>2. Local Storage, Backups, and Metadata Protection</h2>
+    <ul>
+      <li>
+        <strong>Encrypted Local Storage:</strong> Scanned pages and local OCR search indexes are stored solely on your
+        device and protected by iOS file-level encryption when your device is locked.
+      </li>
+      <li>
+        <strong>No Cloud Sync or Backups:</strong> Your scans and text indexes are never synced to iCloud and are
+        excluded from iCloud and device backups. Deleting the app permanently removes all saved scans from your device.
+      </li>
+      <li>
+        <strong>True Destructive Redaction:</strong> Redacted regions are permanently burned into the saved image pixels
+        (overwriting the stored original on disk) and exported as flattened, image-only PDFs with no hidden text layer
+        underneath. Redacted text is also excluded from the local OCR search index.
+      </li>
+      <li>
+        <strong>EXIF and Document Metadata Stripping:</strong> Location (GPS), camera, and device EXIF metadata are
+        stripped from saved and exported images, and author, creator, and producer metadata are cleared from exported
+        PDFs by default (configurable via <em>Strip EXIF Metadata</em> in Settings).
+      </li>
+      <li>
+        <strong>Temporary Export Cleanup:</strong> Temporary PDF and JPEG files generated for sharing are protected with
+        iOS complete file protection, deleted when the Share Sheet closes, and automatically cleaned up on app launch.
+      </li>
+    </ul>
+
+    <h2>3. Device Permissions</h2>
+    <ul>
+      <li>
+        <strong>Camera:</strong> Used solely to capture physical documents via Apple's system document scanner.
+      </li>
+      <li>
+        <strong>Photo Library:</strong> Used only when you explicitly pick existing images to import (using Apple's
+        system photo picker without requiring full library access) or when you choose <em>Save Image</em> in the iOS
+        Share Sheet to save an exported scan.
+      </li>
+      <li>
+        <strong>Face ID / Touch ID / Device Passcode:</strong> Used locally via Apple's authentication framework to
+        unlock the app (when Global App Lock is enabled) or individual locked documents. Biometric data is handled
+        entirely by iOS and never leaves your device.
+      </li>
+    </ul>
+
+    <h2>4. User-Initiated Sharing and Quick Actions</h2>
+    <p>
+      When you explicitly export or share a document through the iOS Share Sheet, or tap a Live Text quick action
+      (such as calling a detected phone number, opening an address in Apple Maps, or opening a web or email link),
+      the destination app or service receives that information and handles it under its own privacy policy.
+    </p>s
+
+    <h2>5. In-App Purchases and Third-Party Services</h2>
+    <p>
+      The app contains no advertisements, no user accounts, and no third-party analytics or crash-tracking SDKs.
+      Optional one-time Pro upgrades and developer tips are processed securely by Apple through the App Store
+      (StoreKit) in accordance with Apple's Privacy Policy. If you opt in at the iOS system level to share diagnostics
+      with app developers, Apple may provide anonymized crash reports through App Store Connect.
+    </p>
+
+    <h2>6. Changes to This Policy</h2>
+    <p>
+      If this Privacy Policy is updated in the future, the revised version will be posted on this page with an updated
+      effective date.
+    </p>
+
+    <h2>7. Contact</h2>
+    <p>
+      If you have any questions about this Privacy Policy, contact:
+      <a href="mailto:josejuico.dev@gmail.com">josejuico.dev@gmail.com</a>
+    </p>
+  </main>
+</body>
+
+</html>
