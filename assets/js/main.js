@@ -124,4 +124,106 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // Featured Projects carousel
+    const carousels = document.querySelectorAll('[data-featured-carousel]');
+
+    carousels.forEach((carousel) => {
+        const track = carousel.querySelector('[data-carousel-track]');
+        const slides = carousel.querySelectorAll('[data-carousel-slide]');
+        const prevBtn = carousel.querySelector('[data-carousel-prev]');
+        const nextBtn = carousel.querySelector('[data-carousel-next]');
+        const dots = carousel.querySelectorAll('[data-carousel-dot]');
+
+        if (!track || slides.length <= 1) return;
+
+        let currentIndex = 0;
+        let autoTimer = null;
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        const updateCarousel = (index) => {
+            currentIndex = (index + slides.length) % slides.length;
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+            dots.forEach((dot, i) => {
+                const isActive = i === currentIndex;
+                dot.setAttribute('aria-current', String(isActive));
+                dot.classList.toggle('w-6', isActive);
+                dot.classList.toggle('bg-blue-900', isActive);
+                dot.classList.toggle('w-2', !isActive);
+                dot.classList.toggle('bg-slate-300', !isActive);
+            });
+        };
+
+        const startAutoPlay = () => {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            stopAutoPlay();
+            autoTimer = setInterval(() => updateCarousel(currentIndex + 1), 6000);
+        };
+
+        const stopAutoPlay = () => {
+            if (autoTimer) {
+                clearInterval(autoTimer);
+                autoTimer = null;
+            }
+        };
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                updateCarousel(currentIndex - 1);
+                startAutoPlay();
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                updateCarousel(currentIndex + 1);
+                startAutoPlay();
+            });
+        }
+
+        dots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+                const target = Number(dot.dataset.carouselDot);
+                if (!Number.isNaN(target)) {
+                    updateCarousel(target);
+                    startAutoPlay();
+                }
+            });
+        });
+
+        // Keyboard navigation when focus is inside carousel
+        carousel.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') {
+                updateCarousel(currentIndex - 1);
+                startAutoPlay();
+            } else if (event.key === 'ArrowRight') {
+                updateCarousel(currentIndex + 1);
+                startAutoPlay();
+            }
+        });
+
+        // Touch swipe support
+        track.addEventListener('touchstart', (event) => {
+            touchStartX = event.changedTouches[0].screenX;
+            stopAutoPlay();
+        }, { passive: true });
+
+        track.addEventListener('touchend', (event) => {
+            touchEndX = event.changedTouches[0].screenX;
+            const delta = touchStartX - touchEndX;
+            if (Math.abs(delta) > 40) {
+                updateCarousel(delta > 0 ? currentIndex + 1 : currentIndex - 1);
+            }
+            startAutoPlay();
+        }, { passive: true });
+
+        carousel.addEventListener('mouseenter', stopAutoPlay);
+        carousel.addEventListener('mouseleave', startAutoPlay);
+        carousel.addEventListener('focusin', stopAutoPlay);
+        carousel.addEventListener('focusout', startAutoPlay);
+
+        startAutoPlay();
+    });
 });

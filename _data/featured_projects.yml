@@ -1,0 +1,18 @@
+# Featured projects displayed in the homepage carousel.
+# Add an optional `image` path (e.g. /assets/images/app-preview.png) once ready,
+# and point `url` to the matching category page under /projects/.
+
+- title: "iOS App — Coming Soon"
+  category: "iOS Apps"
+  status: "In Development"
+  description: "Privacy-first native iOS application built with on-device processing and a clean, distraction-free experience."
+  url: "/projects/ios-apps.html"
+  cta: "View iOS Apps"
+  # image: "/assets/images/example.png"
+
+- title: "Next Solo Project — Placeholder"
+  category: "iOS Apps"
+  status: "Upcoming"
+  description: "Upcoming apps and utilities across iOS, Linux, and Android will be highlighted here as they launch."
+  url: "/projects/ios-apps.html"
+  cta: "Browse Projects"

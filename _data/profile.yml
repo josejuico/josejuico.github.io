@@ -1,19 +1,13 @@
 contact:
-  full_name: "Jose Aurelio N. Juico"
+  name: "Jose Juico"
   nickname: "Brad"
-  title: "Full-Stack Software Engineer"
+  title: "Independent Software Developer"
   linkedin: "linkedin.com/in/josejuico"
   github: "github.com/josejuico"
 
-education:
-  degree: "Bachelor of Science in Information Systems"
-
-summaries:
-  personal_intro: >
-    I am a Full-Stack Software Engineer and Information Systems graduate focused on building scalable backends and secure APIs.
-    I have a strong foundation in Python/Django and enterprise-level Agile development, backed by proficiency in MySQL and Docker.
-  current_focus: >
-    Currently, I am focused on solo software development and upskilling across modern application stacks.
+tagline: >
+  Solo developer building privacy-first apps, lightweight utilities, and web experiments.
+  No ads, no tracking—just focused software.
 
 technical_skills:
   languages: ["Python", "JavaScript", "HTML", "CSS", "C#", "C++", "Java"]
