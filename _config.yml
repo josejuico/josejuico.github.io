@@ -14,3 +14,12 @@ plugins:
 
 url: "https://josejuico.lol"
 baseurl: ""
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - package.json
+  - package-lock.json
+  - tailwind.config.js
+  - assets/css/input.css
