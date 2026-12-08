@@ -1,13 +1,16 @@
-title: Jose Juico | Digital Portfolio
+title: Jose Juico
 name: Jose Juico
 nickname: Brad
-description: Digital Portfolio and Developer Playground
-email: josejuico@gmail.com
+description: Apps, side projects, and web experiments by Jose Juico.
+email: josejuico.dev@gmail.com
 linkedin_username: josejuico
 github_username: josejuico
 
 # Build settings
-remote_theme: jekyll/minima
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
+
+url: "https://josejuico.lol"
+baseurl: ""
