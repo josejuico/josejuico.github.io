@@ -4,7 +4,7 @@ module.exports = {
     "./_includes/**/*.{html,md}",
     "./_layouts/**/*.{html,md}",
     "./_posts/**/*.{html,md}",
-    "./_projects/**/*.{html,md}",
+    "./projects/**/*.{html,md}",
     "./playground/**/*.{html,md}",
     "./assets/js/**/*.js",
     "./*.{html,md}",

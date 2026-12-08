@@ -1,33 +1,127 @@
-const carouselStates = {};
+document.addEventListener('DOMContentLoaded', () => {
+    // Mobile navigation drawer
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
 
-function moveSlide(carouselId, direction) {
-    const container = document.querySelector(`[data-carousel="${carouselId}"]`);
-    if (!container) return; 
-
-    const slides = container.querySelectorAll('.carousel-slide');
-    if (slides.length === 0) return;
-
-    // Check if the state is undefined
-    if (typeof carouselStates[carouselId] === 'undefined') {
-        carouselStates[carouselId] = 0;
+    if (mobileMenuButton && mobileMenu) {
+        mobileMenuButton.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            if (iconOpen) iconOpen.classList.toggle('hidden', isHidden);
+            if (iconClose) iconClose.classList.toggle('hidden', !isHidden);
+            mobileMenuButton.setAttribute('aria-expanded', String(isHidden));
+        });
     }
 
-    const currentIndex = carouselStates[carouselId];
+    // Mobile Projects accordion submenu
+    const mobileProjectsButton = document.getElementById('mobile-projects-button');
+    const mobileProjectsMenu = document.getElementById('mobile-projects-menu');
+    const mobileProjectsChevron = document.getElementById('mobile-projects-chevron');
 
-    // Calculate new index
-    let newIndex = (currentIndex + direction) % slides.length;
-    if (newIndex < 0) {
-        newIndex = slides.length - 1;
+    if (mobileProjectsButton && mobileProjectsMenu) {
+        mobileProjectsButton.addEventListener('click', () => {
+            const isHidden = mobileProjectsMenu.classList.contains('hidden');
+            mobileProjectsMenu.classList.toggle('hidden', !isHidden);
+            if (mobileProjectsChevron) {
+                mobileProjectsChevron.classList.toggle('rotate-180', isHidden);
+            }
+            mobileProjectsButton.setAttribute('aria-expanded', String(isHidden));
+        });
     }
 
-    // Hide current
-    slides[currentIndex].classList.remove('opacity-100', 'z-10');
-    slides[currentIndex].classList.add('opacity-0', 'z-0');
+    // Desktop hover + click dropdown menus
+    const dropdowns = document.querySelectorAll('[data-nav-dropdown]');
 
-    // Show next
-    slides[newIndex].classList.remove('opacity-0', 'z-0');
-    slides[newIndex].classList.add('opacity-100', 'z-10');
+    dropdowns.forEach((dropdown) => {
+        const toggle = dropdown.querySelector('[data-dropdown-toggle]');
+        const menu = dropdown.querySelector('[data-dropdown-menu]');
+        const chevron = dropdown.querySelector('[data-dropdown-chevron]');
+        const isPageActive = dropdown.dataset.active === 'true';
 
-    // Save new state
-    carouselStates[carouselId] = newIndex;
-}
+        if (!toggle || !menu) return;
+
+        let closeTimer = null;
+        let pinnedOpen = false;
+        let openedByHoverAt = 0;
+
+        const openDropdown = () => {
+            if (closeTimer) {
+                clearTimeout(closeTimer);
+                closeTimer = null;
+            }
+            menu.classList.remove('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+            if (chevron) chevron.classList.add('rotate-180');
+            if (!isPageActive) {
+                toggle.classList.remove('text-gray-500', 'border-transparent');
+                toggle.classList.add('text-gray-900', 'border-blue-900');
+            }
+        };
+
+        const closeDropdown = () => {
+            if (closeTimer) {
+                clearTimeout(closeTimer);
+                closeTimer = null;
+            }
+            pinnedOpen = false;
+            menu.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+            if (chevron) chevron.classList.remove('rotate-180');
+            if (!isPageActive) {
+                toggle.classList.remove('text-gray-900', 'border-blue-900');
+                toggle.classList.add('text-gray-500', 'border-transparent');
+            }
+        };
+
+        // Open on hover for pointer devices with hover capability
+        dropdown.addEventListener('mouseenter', () => {
+            if (!window.matchMedia('(hover: hover)').matches) return;
+            const wasClosed = menu.classList.contains('hidden');
+            openDropdown();
+            if (wasClosed) {
+                openedByHoverAt = Date.now();
+            }
+        });
+
+        dropdown.addEventListener('mouseleave', () => {
+            if (!window.matchMedia('(hover: hover)').matches || pinnedOpen) return;
+            closeTimer = setTimeout(closeDropdown, 140);
+        });
+
+        // Toggle on click (works on touch devices, keyboard, and mouse click)
+        toggle.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const isOpen = !menu.classList.contains('hidden');
+            const justOpenedByHover = Date.now() - openedByHoverAt < 300;
+
+            if (isOpen && justOpenedByHover && !pinnedOpen) {
+                pinnedOpen = true;
+                return;
+            }
+
+            if (isOpen) {
+                closeDropdown();
+            } else {
+                pinnedOpen = true;
+                openDropdown();
+            }
+        });
+
+        // Close when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!dropdown.contains(event.target)) {
+                closeDropdown();
+            }
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !menu.classList.contains('hidden')) {
+                closeDropdown();
+                toggle.focus();
+            }
+        });
+    });
+});

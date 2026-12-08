@@ -35,18 +35,13 @@ body {
 }
 
 @media print {
-  nav, footer, .download-cta {
+  nav, footer {
     display: none !important;
   }
   main {
     max-width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
-    box-shadow: none !important;
-  }
-  .resume-section {
-    padding: 0.5rem 0 !important;
-    border: none !important;
     box-shadow: none !important;
   }
 }

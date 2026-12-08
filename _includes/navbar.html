@@ -1,4 +1,17 @@
-<nav id="navbar" class="bg-white shadow-md sticky top-0 z-10">
+{% assign is_home = false %}
+{% if page.url == '/' or page.url == '/index.html' %}
+    {% assign is_home = true %}
+{% endif %}
+{% assign is_projects = false %}
+{% if page.url contains '/projects/' %}
+    {% assign is_projects = true %}
+{% endif %}
+{% assign is_playground = false %}
+{% if page.url contains '/playground' %}
+    {% assign is_playground = true %}
+{% endif %}
+
+<nav id="navbar" class="bg-white shadow-md sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex-shrink-0 flex items-center">
@@ -7,15 +20,50 @@
                 </a>
             </div>
             
-            <div class="hidden sm:ml-6 sm:flex sm:space-x-4 items-center">
-                <a href="{{ '/index.html' | relative_url }}" class="{% if page.url == '/index.html' %}text-gray-900 border-b-2 border-blue-900{% else %}text-gray-500 hover:text-gray-900 hover:border-b-2 hover:border-blue-900{% endif %} px-3 py-2 text-sm font-medium transition duration-150 ease-in-out">Home</a>
-                <a href="{{ '/resume.html' | relative_url }}" class="{% if page.url == '/resume.html' %}text-gray-900 border-b-2 border-blue-900{% else %}text-gray-500 hover:text-gray-900 hover:border-b-2 hover:border-blue-900{% endif %} px-3 py-2 text-sm font-medium transition duration-150 ease-in-out">Resume</a>
-                <a href="{{ '/projects.html' | relative_url }}" class="{% if page.url == '/projects.html' %}text-gray-900 border-b-2 border-blue-900{% else %}text-gray-500 hover:text-gray-900 hover:border-b-2 hover:border-blue-900{% endif %} px-3 py-2 text-sm font-medium transition duration-150 ease-in-out">Projects</a>
-                <a href="{{ '/playground.html' | relative_url }}" class="{% if page.url contains '/playground' %}text-gray-900 border-b-2 border-blue-900{% else %}text-gray-500 hover:text-gray-900 hover:border-b-2 hover:border-blue-900{% endif %} px-3 py-2 text-sm font-medium transition duration-150 ease-in-out">Developer Playground</a>
+            <div class="hidden sm:ml-6 sm:flex sm:space-x-4 items-center h-full">
+                <a href="{{ '/' | relative_url }}" class="h-full inline-flex items-center px-3 text-sm font-medium border-b-2 transition duration-150 ease-in-out {% if is_home %}text-gray-900 border-blue-900{% else %}text-gray-500 border-transparent hover:text-gray-900 hover:border-blue-900{% endif %}">Home</a>
+
+                <div class="relative h-full flex items-center" data-nav-dropdown data-active="{% if is_projects %}true{% else %}false{% endif %}">
+                    <button
+                        type="button"
+                        id="projects-dropdown-button"
+                        data-dropdown-toggle
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="projects-dropdown-menu"
+                        class="h-full inline-flex items-center gap-1.5 px-3 text-sm font-medium border-b-2 transition duration-150 ease-in-out focus:outline-none {% if is_projects %}text-gray-900 border-blue-900{% else %}text-gray-500 border-transparent hover:text-gray-900 hover:border-blue-900{% endif %}"
+                    >
+                        <span>Projects</span>
+                        <svg data-dropdown-chevron class="w-4 h-4 transition-transform duration-150 ease-in-out" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    <div
+                        id="projects-dropdown-menu"
+                        data-dropdown-menu
+                        role="menu"
+                        aria-labelledby="projects-dropdown-button"
+                        class="hidden absolute left-0 top-full w-56 bg-white shadow-xl border border-gray-100 rounded-b-md py-2 z-40"
+                    >
+                        {% for item in site.data.navigation.projects %}
+                        <a
+                            href="{{ item.url | relative_url }}"
+                            role="menuitem"
+                            class="flex items-center justify-between px-5 py-2.5 text-sm font-medium transition-colors duration-150 {% if page.url == item.url %}text-blue-900 bg-slate-50 font-semibold{% else %}text-gray-700 hover:bg-gray-50 hover:text-blue-900{% endif %}"
+                        >
+                            <span>{{ item.title }}</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <a href="{{ '/playground.html' | relative_url }}" class="h-full inline-flex items-center px-3 text-sm font-medium border-b-2 transition duration-150 ease-in-out {% if is_playground %}text-gray-900 border-blue-900{% else %}text-gray-500 border-transparent hover:text-gray-900 hover:border-blue-900{% endif %}">Developer Playground</a>
             </div>
             
             <div class="-mr-2 flex items-center sm:hidden">
                 <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-900" aria-controls="mobile-menu" aria-expanded="false">
+                    <span class="sr-only">Open main menu</span>
                     <svg class="block h-6 w-6" id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
@@ -27,41 +75,37 @@
         </div>
     </div>
 
-    <div class="hidden sm:hidden" id="mobile-menu">
+    <div class="hidden sm:hidden border-t border-gray-100 bg-white" id="mobile-menu">
         <div class="px-2 pt-2 pb-3 space-y-1">
-            <a href="{{ '/index.html' | relative_url }}" class="text-gray-700 hover:bg-gray-50 hover:border-l-4 hover:border-blue-900 block px-3 py-2 rounded-md text-base font-medium">Home</a>
-            <a href="{{ '/resume.html' | relative_url }}" class="text-gray-700 hover:bg-gray-50 hover:border-l-4 hover:border-blue-900 block px-3 py-2 rounded-md text-base font-medium">Resume</a>
-            <a href="{{ '/projects.html' | relative_url }}" class="text-gray-700 hover:bg-gray-50 hover:border-l-4 hover:border-blue-900 block px-3 py-2 rounded-md text-base font-medium">Projects</a>
-            <a href="{{ '/playground.html' | relative_url }}" class="text-gray-700 hover:bg-gray-50 hover:border-l-4 hover:border-blue-900 block px-3 py-2 rounded-md text-base font-medium">Developer Playground</a>
+            <a href="{{ '/' | relative_url }}" class="block px-3 py-2 rounded-md text-base font-medium {% if is_home %}text-blue-900 bg-slate-50 border-l-4 border-blue-900{% else %}text-gray-700 hover:bg-gray-50 hover:border-l-4 hover:border-blue-900{% endif %}">Home</a>
+
+            <div>
+                <button
+                    type="button"
+                    id="mobile-projects-button"
+                    aria-controls="mobile-projects-menu"
+                    aria-expanded="{% if is_projects %}true{% else %}false{% endif %}"
+                    class="w-full flex items-center justify-between px-3 py-2 rounded-md text-base font-medium {% if is_projects %}text-blue-900 bg-slate-50 border-l-4 border-blue-900{% else %}text-gray-700 hover:bg-gray-50 hover:border-l-4 hover:border-blue-900{% endif %}"
+                >
+                    <span>Projects</span>
+                    <svg id="mobile-projects-chevron" class="w-4 h-4 transition-transform duration-150 ease-in-out {% if is_projects %}rotate-180{% endif %}" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+
+                <div id="mobile-projects-menu" class="{% unless is_projects %}hidden {% endunless %}mt-1 ml-4 pl-3 border-l-2 border-slate-200 space-y-1">
+                    {% for item in site.data.navigation.projects %}
+                    <a
+                        href="{{ item.url | relative_url }}"
+                        class="block px-3 py-2 rounded-md text-sm font-medium {% if page.url == item.url %}text-blue-900 bg-slate-50 font-semibold{% else %}text-gray-600 hover:bg-gray-50 hover:text-blue-900{% endif %}"
+                    >
+                        {{ item.title }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <a href="{{ '/playground.html' | relative_url }}" class="block px-3 py-2 rounded-md text-base font-medium {% if is_playground %}text-blue-900 bg-slate-50 border-l-4 border-blue-900{% else %}text-gray-700 hover:bg-gray-50 hover:border-l-4 hover:border-blue-900{% endif %}">Developer Playground</a>
         </div>
     </div>
 </nav>
-
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const button = document.getElementById('mobile-menu-button');
-        const menu = document.getElementById('mobile-menu');
-        const iconOpen = document.getElementById('menu-icon-open');
-        const iconClose = document.getElementById('menu-icon-close');
-
-        if (button && menu) {
-            button.addEventListener('click', () => {
-                const isHidden = menu.classList.contains('hidden');
-                
-                if (!isHidden) {
-                    // Close mobile menu
-                    menu.classList.add('hidden');
-                    iconOpen.classList.remove('hidden');
-                    iconClose.classList.add('hidden');
-                    button.setAttribute('aria-expanded', 'false');
-                } else {
-                    // Open mobile menu
-                    menu.classList.remove('hidden');
-                    iconOpen.classList.add('hidden');
-                    iconClose.classList.remove('hidden');
-                    button.setAttribute('aria-expanded', 'true');
-                }
-            });
-        }
-    });
-</script>
