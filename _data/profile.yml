@@ -1,13 +1,12 @@
 contact:
   name: "Jose Juico"
   nickname: "Brad"
-  title: "Independent Software Developer"
+  title: "Software Developer"
   linkedin: "linkedin.com/in/josejuico"
   github: "github.com/josejuico"
 
 tagline: >
-  Solo developer building privacy-first apps, lightweight utilities, and web experiments.
-  No ads, no tracking—just focused software.
+  Independent software developer building privacy-first apps, lightweight utilities, and web experiments.
 
 technical_skills:
   languages: ["Python", "JavaScript", "HTML", "CSS", "C#", "C++", "Java"]
