@@ -232,6 +232,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     techClouds.forEach((cloud) => {
         const stage = cloud.querySelector('[data-tech-stage]');
+        const listView = cloud.querySelector('[data-tech-list]');
+        const categoriesGroup = cloud.querySelector('[data-tech-categories]');
+        const viewSwitch = cloud.querySelector('[data-tech-view-switch]');
+        const viewKnob = cloud.querySelector('[data-tech-view-knob]');
+        const listOptionBtn = cloud.querySelector('[data-tech-view-option="list"]');
+        const cloudOptionBtn = cloud.querySelector('[data-tech-view-option="cloud"]');
         const pillEls = Array.from(cloud.querySelectorAll('[data-tech-pill]'));
         const categoryBtns = Array.from(cloud.querySelectorAll('[data-tech-category]'));
 
@@ -239,6 +245,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const canHover = () => window.matchMedia('(hover: hover)').matches;
+
+        let currentView = reducedMotion && listView ? 'list' : 'cloud';
+        let onViewChange = null;
 
         let hoveredPill = null;
         let focusedPill = null;
@@ -272,8 +281,12 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.classList.toggle('border-blue-900', active);
             btn.classList.toggle('shadow-sm', active);
 
-            btn.classList.toggle('text-gray-400', !active);
-            btn.classList.toggle('border-transparent', !active);
+            btn.classList.toggle('bg-slate-50', !active);
+            btn.classList.toggle('text-slate-500', !active);
+            btn.classList.toggle('border-slate-200/80', !active);
+            btn.classList.toggle('lg:bg-transparent', !active);
+            btn.classList.toggle('lg:text-gray-400', !active);
+            btn.classList.toggle('lg:border-transparent', !active);
         };
 
         const syncHighlights = () => {
@@ -312,6 +325,68 @@ document.addEventListener('DOMContentLoaded', () => {
                 setPillHighlighted(pillEl, isActive);
             });
         };
+
+        // View toggle between List and Cloud
+        const setLabelState = (btn, active) => {
+            if (!btn) return;
+            btn.classList.toggle('text-blue-900', active);
+            btn.classList.toggle('font-semibold', active);
+            btn.classList.toggle('text-slate-400', !active);
+            btn.classList.toggle('font-medium', !active);
+            btn.classList.toggle('hover:text-slate-600', !active);
+        };
+
+        const setView = (nextView) => {
+            if (!listView) return;
+            currentView = nextView === 'list' ? 'list' : 'cloud';
+            const isCloud = currentView === 'cloud';
+
+            stage.classList.toggle('hidden', !isCloud);
+            if (categoriesGroup) categoriesGroup.classList.toggle('hidden', !isCloud);
+            listView.classList.toggle('hidden', isCloud);
+
+            if (viewSwitch) {
+                viewSwitch.setAttribute('aria-checked', String(isCloud));
+                viewSwitch.classList.toggle('bg-blue-900', isCloud);
+                viewSwitch.classList.toggle('bg-slate-200', !isCloud);
+            }
+
+            if (viewKnob) {
+                viewKnob.classList.toggle('translate-x-[19px]', isCloud);
+                viewKnob.classList.toggle('sm:translate-x-6', isCloud);
+                viewKnob.classList.toggle('translate-x-[3px]', !isCloud);
+                viewKnob.classList.toggle('sm:translate-x-1', !isCloud);
+            }
+
+            setLabelState(cloudOptionBtn, isCloud);
+            setLabelState(listOptionBtn, !isCloud);
+
+            if (!isCloud) {
+                hoveredPill = null;
+                focusedPill = null;
+                draggedPill = null;
+                selectedPill = null;
+                hoveredCategory = null;
+                selectedCategory = null;
+                syncHighlights();
+            }
+
+            if (onViewChange) onViewChange(currentView);
+        };
+
+        if (viewSwitch) {
+            viewSwitch.addEventListener('click', () => {
+                setView(currentView === 'cloud' ? 'list' : 'cloud');
+            });
+        }
+
+        if (listOptionBtn) {
+            listOptionBtn.addEventListener('click', () => setView('list'));
+        }
+
+        if (cloudOptionBtn) {
+            cloudOptionBtn.addEventListener('click', () => setView('cloud'));
+        }
 
         // Category header interactions
         categoryBtns.forEach((btn) => {
@@ -399,11 +474,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     syncHighlights();
                 });
             });
+            setView(currentView);
             return;
         }
 
         // Physics-driven floating & bouncing pills
-        const PADDING = 12;
         const MIN_SPEED = 24;
         const MAX_AMBIENT_SPEED = 46;
         const MAX_THROW_SPEED = 320;
@@ -414,18 +489,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let stageW = stage.clientWidth;
         let stageH = stage.clientHeight;
-        const getGap = () => (stageW < 520 ? 5 : 8);
+        const getPadding = () => (stageW < 520 ? 8 : 12);
+        const getGap = () => (stageW < 520 ? 4 : 8);
 
         const bodies = pillEls.map((el) => {
             el.classList.add('absolute', 'top-0', 'left-0', 'will-change-transform', 'z-10');
             const w = el.offsetWidth;
             const h = el.offsetHeight;
+            const pad = getPadding();
             return {
                 el,
                 hw: w / 2,
                 hh: h / 2,
-                cx: w / 2 + PADDING,
-                cy: h / 2 + PADDING,
+                cx: w / 2 + pad,
+                cy: h / 2 + pad,
                 vx: 0,
                 vy: 0,
                 dragVx: 0,
@@ -434,10 +511,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         const clampBody = (b) => {
-            const minX = PADDING + b.hw;
-            const maxX = Math.max(minX, stageW - PADDING - b.hw);
-            const minY = PADDING + b.hh;
-            const maxY = Math.max(minY, stageH - PADDING - b.hh);
+            const pad = getPadding();
+            const minX = pad + b.hw;
+            const maxX = Math.max(minX, stageW - pad - b.hw);
+            const minY = pad + b.hh;
+            const maxY = Math.max(minY, stageH - pad - b.hh);
             b.cx = Math.min(maxX, Math.max(minX, b.cx));
             b.cy = Math.min(maxY, Math.max(minY, b.cy));
         };
@@ -450,8 +528,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 [order[i], order[j]] = [order[j], order[i]];
             }
 
-            const usableW = Math.max(120, stageW - PADDING * 2);
-            const usableH = Math.max(120, stageH - PADDING * 2);
+            const pad = getPadding();
+            const usableW = Math.max(120, stageW - pad * 2);
+            const usableH = Math.max(120, stageH - pad * 2);
             const cols = Math.max(2, Math.ceil(Math.sqrt(order.length * (usableW / usableH))));
             const rows = Math.ceil(order.length / cols);
             const cellW = usableW / cols;
@@ -462,8 +541,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 const row = Math.floor(idx / cols);
                 const jitterX = (Math.random() - 0.5) * cellW * 0.45;
                 const jitterY = (Math.random() - 0.5) * cellH * 0.45;
-                b.cx = PADDING + (col + 0.5) * cellW + jitterX;
-                b.cy = PADDING + (row + 0.5) * cellH + jitterY;
+                b.cx = pad + (col + 0.5) * cellW + jitterX;
+                b.cy = pad + (row + 0.5) * cellH + jitterY;
                 clampBody(b);
 
                 const angle = Math.random() * Math.PI * 2;
@@ -686,7 +765,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const step = (now) => {
             rafId = null;
-            if (!isVisible || document.hidden) return;
+            if (currentView !== 'cloud' || !isVisible || document.hidden) return;
 
             const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0.016;
             lastTime = now;
@@ -721,10 +800,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 // Wall bounces
-                const minX = PADDING + b.hw;
-                const maxX = Math.max(minX, stageW - PADDING - b.hw);
-                const minY = PADDING + b.hh;
-                const maxY = Math.max(minY, stageH - PADDING - b.hh);
+                const pad = getPadding();
+                const minX = pad + b.hw;
+                const maxX = Math.max(minX, stageW - pad - b.hw);
+                const minY = pad + b.hh;
+                const maxY = Math.max(minY, stageH - pad - b.hh);
 
                 if (b.cx < minX) {
                     b.cx = minX;
@@ -821,7 +901,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         const startLoop = () => {
-            if (rafId !== null || !isVisible || document.hidden) return;
+            if (currentView !== 'cloud' || rafId !== null || !isVisible || document.hidden) return;
             lastTime = 0;
             rafId = requestAnimationFrame(step);
         };
@@ -830,6 +910,30 @@ document.addEventListener('DOMContentLoaded', () => {
             if (rafId !== null) {
                 cancelAnimationFrame(rafId);
                 rafId = null;
+            }
+        };
+
+        onViewChange = (view) => {
+            if (view === 'cloud') {
+                const newW = stage.clientWidth;
+                const newH = stage.clientHeight;
+                if (newW > 0 && newH > 0) {
+                    const scaleX = stageW > 0 ? newW / stageW : 1;
+                    const scaleY = stageH > 0 ? newH / stageH : 1;
+                    stageW = newW;
+                    stageH = newH;
+                    bodies.forEach((b) => {
+                        b.hw = b.el.offsetWidth / 2;
+                        b.hh = b.el.offsetHeight / 2;
+                        b.cx *= scaleX;
+                        b.cy *= scaleY;
+                        clampBody(b);
+                    });
+                    renderBodies();
+                }
+                startLoop();
+            } else {
+                stopLoop();
             }
         };
 
@@ -847,6 +951,6 @@ document.addEventListener('DOMContentLoaded', () => {
             else startLoop();
         });
 
-        startLoop();
+        setView(currentView);
     });
 });

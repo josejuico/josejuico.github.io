@@ -155,19 +155,51 @@ title: Home
 
     <!-- Key Technologies (full-width bottom section) -->
     <section
-        class="lg:col-span-3 p-6 bg-white rounded-xl shadow-lg border border-gray-100"
+        class="lg:col-span-3 p-4 sm:p-6 bg-white rounded-xl shadow-lg border border-gray-100"
         data-tech-cloud
         aria-label="Key Technologies"
     >
-        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-3 mb-4 border-b border-gray-200">
-            <h2 class="text-2xl font-bold text-slate-700 whitespace-nowrap">Key Technologies</h2>
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-x-6 lg:pb-3 lg:mb-4 lg:border-b lg:border-gray-200">
+            <div class="flex items-center justify-between lg:justify-start gap-x-4 pb-3 border-b border-gray-200 lg:pb-0 lg:border-b-0">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-700 whitespace-nowrap">Key Technologies</h2>
 
-            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" role="group" aria-label="Technology categories">
+                <div class="inline-flex items-center gap-1.5 sm:gap-2 select-none" data-tech-view-control>
+                    <button
+                        type="button"
+                        data-tech-view-option="list"
+                        class="text-xs font-medium text-slate-400 hover:text-slate-600 transition-colors focus:outline-none"
+                    >
+                        List
+                    </button>
+                    <button
+                        type="button"
+                        role="switch"
+                        aria-checked="true"
+                        aria-label="Toggle between List and Cloud view"
+                        data-tech-view-switch
+                        class="relative inline-flex h-5 w-9 sm:h-6 sm:w-11 items-center rounded-full bg-blue-900 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-900/40 focus:ring-offset-1 cursor-pointer"
+                    >
+                        <span
+                            data-tech-view-knob
+                            class="inline-block h-3.5 w-3.5 sm:h-4 sm:w-4 rounded-full bg-white shadow-sm transform translate-x-[19px] sm:translate-x-6 transition-transform duration-200"
+                        ></span>
+                    </button>
+                    <button
+                        type="button"
+                        data-tech-view-option="cloud"
+                        class="text-xs font-semibold text-blue-900 transition-colors focus:outline-none"
+                    >
+                        Cloud
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 py-3 lg:flex lg:items-center lg:gap-2 lg:py-0" role="group" aria-label="Technology categories" data-tech-categories>
                 <button
                     type="button"
                     data-tech-category="languages"
                     aria-pressed="false"
-                    class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest text-gray-400 border border-transparent transition-all duration-200 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-900/40"
+                    class="w-full lg:w-auto text-center px-2 py-1.5 lg:px-2.5 lg:py-1 rounded-lg lg:rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider lg:tracking-widest bg-slate-50 text-slate-500 border border-slate-200/80 lg:bg-transparent lg:text-gray-400 lg:border-transparent transition-all duration-200 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-900/40"
                 >
                     Languages
                 </button>
@@ -175,7 +207,7 @@ title: Home
                     type="button"
                     data-tech-category="frameworks"
                     aria-pressed="false"
-                    class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest text-gray-400 border border-transparent transition-all duration-200 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-900/40"
+                    class="w-full lg:w-auto text-center px-2 py-1.5 lg:px-2.5 lg:py-1 rounded-lg lg:rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider lg:tracking-widest bg-slate-50 text-slate-500 border border-slate-200/80 lg:bg-transparent lg:text-gray-400 lg:border-transparent transition-all duration-200 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-900/40"
                 >
                     Frameworks
                 </button>
@@ -183,7 +215,7 @@ title: Home
                     type="button"
                     data-tech-category="databases"
                     aria-pressed="false"
-                    class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest text-gray-400 border border-transparent transition-all duration-200 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-900/40"
+                    class="w-full lg:w-auto text-center px-2 py-1.5 lg:px-2.5 lg:py-1 rounded-lg lg:rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider lg:tracking-widest bg-slate-50 text-slate-500 border border-slate-200/80 lg:bg-transparent lg:text-gray-400 lg:border-transparent transition-all duration-200 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-900/40"
                 >
                     Databases
                 </button>
@@ -191,13 +223,14 @@ title: Home
                     type="button"
                     data-tech-category="tools"
                     aria-pressed="false"
-                    class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest text-gray-400 border border-transparent transition-all duration-200 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-900/40"
+                    class="w-full lg:w-auto text-center px-2 py-1.5 lg:px-2.5 lg:py-1 rounded-lg lg:rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider lg:tracking-widest bg-slate-50 text-slate-500 border border-slate-200/80 lg:bg-transparent lg:text-gray-400 lg:border-transparent transition-all duration-200 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-blue-900/40"
                 >
                     Tools &amp; Platforms
                 </button>
             </div>
         </div>
 
+        <!-- Interactive Cloud view -->
         <div
             data-tech-stage
             class="relative w-full min-h-[22rem] sm:min-h-[19rem] rounded-lg bg-slate-50/50 border border-slate-100 overflow-hidden select-none p-4 flex flex-wrap content-start gap-2"
@@ -210,7 +243,7 @@ title: Home
                 aria-label="{{ lang }} (Languages)"
                 class="group touch-none cursor-grab active:cursor-grabbing focus:outline-none"
             >
-                <span data-pill-face class="block px-3.5 py-1.5 bg-white text-slate-700 rounded-full text-sm font-medium border border-slate-200 shadow-sm whitespace-nowrap transition-all duration-200 group-focus-visible:ring-2 group-focus-visible:ring-blue-900">
+                <span data-pill-face class="block px-2.5 py-0.5 sm:px-3.5 sm:py-1.5 bg-white text-slate-700 rounded-full text-xs sm:text-sm font-medium border border-slate-200 shadow-sm whitespace-nowrap transition-all duration-200 group-focus-visible:ring-2 group-focus-visible:ring-blue-900">
                     {{ lang }}
                 </span>
             </button>
@@ -224,7 +257,7 @@ title: Home
                 aria-label="{{ fw }} (Frameworks)"
                 class="group touch-none cursor-grab active:cursor-grabbing focus:outline-none"
             >
-                <span data-pill-face class="block px-3.5 py-1.5 bg-white text-slate-700 rounded-full text-sm font-medium border border-slate-200 shadow-sm whitespace-nowrap transition-all duration-200 group-focus-visible:ring-2 group-focus-visible:ring-blue-900">
+                <span data-pill-face class="block px-2.5 py-0.5 sm:px-3.5 sm:py-1.5 bg-white text-slate-700 rounded-full text-xs sm:text-sm font-medium border border-slate-200 shadow-sm whitespace-nowrap transition-all duration-200 group-focus-visible:ring-2 group-focus-visible:ring-blue-900">
                     {{ fw }}
                 </span>
             </button>
@@ -238,7 +271,7 @@ title: Home
                 aria-label="{{ db }} (Databases)"
                 class="group touch-none cursor-grab active:cursor-grabbing focus:outline-none"
             >
-                <span data-pill-face class="block px-3.5 py-1.5 bg-white text-slate-700 rounded-full text-sm font-medium border border-slate-200 shadow-sm whitespace-nowrap transition-all duration-200 group-focus-visible:ring-2 group-focus-visible:ring-blue-900">
+                <span data-pill-face class="block px-2.5 py-0.5 sm:px-3.5 sm:py-1.5 bg-white text-slate-700 rounded-full text-xs sm:text-sm font-medium border border-slate-200 shadow-sm whitespace-nowrap transition-all duration-200 group-focus-visible:ring-2 group-focus-visible:ring-blue-900">
                     {{ db }}
                 </span>
             </button>
@@ -252,11 +285,50 @@ title: Home
                 aria-label="{{ tool }} (Tools &amp; Platforms)"
                 class="group touch-none cursor-grab active:cursor-grabbing focus:outline-none"
             >
-                <span data-pill-face class="block px-3.5 py-1.5 bg-white text-slate-700 rounded-full text-sm font-medium border border-slate-200 shadow-sm whitespace-nowrap transition-all duration-200 group-focus-visible:ring-2 group-focus-visible:ring-blue-900">
+                <span data-pill-face class="block px-2.5 py-0.5 sm:px-3.5 sm:py-1.5 bg-white text-slate-700 rounded-full text-xs sm:text-sm font-medium border border-slate-200 shadow-sm whitespace-nowrap transition-all duration-200 group-focus-visible:ring-2 group-focus-visible:ring-blue-900">
                     {{ tool }}
                 </span>
             </button>
             {% endfor %}
+        </div>
+
+        <!-- Categorized List view -->
+        <div data-tech-list class="hidden space-y-5 pt-4 lg:pt-2">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-2">
+                <h3 class="w-full sm:w-48 text-xs font-bold text-gray-400 uppercase tracking-widest pt-1.5 flex-shrink-0">Languages</h3>
+                <div class="flex flex-wrap gap-2">
+                    {% for lang in site.data.profile.technical_skills.languages %}
+                    <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm font-medium border border-slate-200">{{ lang }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-start gap-2">
+                <h3 class="w-full sm:w-48 text-xs font-bold text-gray-400 uppercase tracking-widest pt-1.5 flex-shrink-0">Frameworks</h3>
+                <div class="flex flex-wrap gap-2">
+                    {% for fw in site.data.profile.technical_skills.frameworks_libraries %}
+                    <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm font-medium border border-slate-200">{{ fw }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-start gap-2">
+                <h3 class="w-full sm:w-48 text-xs font-bold text-gray-400 uppercase tracking-widest pt-1.5 flex-shrink-0">Databases</h3>
+                <div class="flex flex-wrap gap-2">
+                    {% for db in site.data.profile.technical_skills.databases_storage %}
+                    <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm font-medium border border-slate-200">{{ db }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-start gap-2">
+                <h3 class="w-full sm:w-48 text-xs font-bold text-gray-400 uppercase tracking-widest pt-1.5 flex-shrink-0">Tools &amp; Platforms</h3>
+                <div class="flex flex-wrap gap-2">
+                    {% for tool in site.data.profile.technical_skills.tools_platforms %}
+                    <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm font-medium border border-slate-200">{{ tool }}</span>
+                    {% endfor %}
+                </div>
+            </div>
         </div>
     </section>
 </div>

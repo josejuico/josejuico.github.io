@@ -9,7 +9,7 @@ tagline: >
   Independent software developer building privacy-first apps, lightweight utilities, and web experiments.
 
 technical_skills:
-  languages: ["Python", "JavaScript", "HTML", "CSS", "C#", "C++", "Java"]
-  frameworks_libraries: ["Django", "Flask", "Tailwind", "Bootstrap", "Spring Boot"]
-  databases_storage: ["MySQL", "Firebase", "Redis"]
-  tools_platforms: ["Git", "GitHub/GitLab", "Jira", "Confluence", "Docker", "Linux", "Grafana", "Google Looker Studio"]
+  languages: ["Python", "JavaScript", "HTML/CSS", "Java", "PHP", "Swift", "Bash"]
+  frameworks_libraries: ["Django", "Flask", "Tailwind", "Spring Boot", "Laravel", "Node.js", "Vue.js"]
+  databases_storage: ["MySQL", "SQL Server", "PostgreSQL", "MongoDB", "Redis"]
+  tools_platforms: ["Git", "GitHub/GitLab", "Docker", "Linux", "Grafana", "Nginx", "Apache"]
